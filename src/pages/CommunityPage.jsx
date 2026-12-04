@@ -61,7 +61,7 @@ export default function CommunityPage() {
             <span>/</span>
             <span className="text-white">Community & Mission</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             Community Healthcare Outreach & Mission
           </h1>
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">

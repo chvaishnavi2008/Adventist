@@ -44,8 +44,6 @@ export default function OurProfessionalsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <SectionHeader
-          badge="Clinical Care & Ethics"
-          badgeColor="health"
           title="Our Healthcare Professionals"
           subtitle="Committed physicians, surgeons, and nurses dedicating their skills to wholistic healing."
         />
@@ -85,7 +83,7 @@ export default function OurProfessionalsSection() {
             <span className="text-xs font-bold uppercase tracking-wider text-sdaAmber-400">
               Inspired Healing Personnel
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold">
+            <h3 className="text-xl sm:text-2xl font-bold text-white">
               "Providing wholistic healthcare facility by committed and inspired personnel."
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
