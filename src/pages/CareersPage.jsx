@@ -168,7 +168,7 @@ export default function CareersPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-sdaAmber-400">
                 Official Career Submissions
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold">
+              <h3 className="text-xl sm:text-2xl font-bold text-white">
                 Submit Your Professional Profile & Credentials
               </h3>
               <p className="text-xs sm:text-sm text-slate-300">

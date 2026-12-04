@@ -8,6 +8,7 @@ import OurProfessionalsSection from '../components/home/OurProfessionalsSection'
 import CommunityMissionSection from '../components/home/CommunityMissionSection';
 import CareersEducationSection from '../components/home/CareersEducationSection';
 import NewsStoriesSection from '../components/home/NewsStoriesSection';
+import PhotoGallerySection from '../components/home/PhotoGallerySection';
 import ContactSection from '../components/home/ContactSection';
 
 export default function HomePage() {
@@ -40,7 +41,10 @@ export default function HomePage() {
       {/* 10. News & Stories (WP REST API ready) */}
       <NewsStoriesSection />
 
-      {/* 11. Contact Information */}
+      {/* 11. Photo Gallery */}
+      <PhotoGallerySection />
+
+      {/* 12. Contact Information */}
       <ContactSection />
     </div>
   );

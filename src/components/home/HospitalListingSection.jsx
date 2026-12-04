@@ -39,7 +39,7 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader 
-          title="Our 10 Medical Trust Hospitals"
+          title="Our Hospitals"
           subtitle="Delivering compassionate, clinical excellence across 10 specialized healthcare facilities in India."
         />
 

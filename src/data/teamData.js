@@ -122,3 +122,86 @@ export const CORE_VALUES = [
     iconName: "Scale"
   }
 ];
+
+export const MEDICAL_DIRECTORS = [
+  {
+    id: "md-aizawl",
+    hospitalId: "aizawl-adventist-hospital",
+    hospitalName: "Aizawl Adventist Hospital",
+    city: "Aizawl, Mizoram",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-bangalore",
+    hospitalId: "sda-medical-centre-bangalore",
+    hospitalName: "Seventh Day Adventist Medical Centre",
+    city: "Bengaluru, Karnataka",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-hapur",
+    hospitalId: "mattison-memorial-hospital-hapur",
+    hospitalName: "Mattison Memorial Hospital",
+    city: "Hapur, Uttar Pradesh",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-pune",
+    hospitalId: "pune-adventist-hospital",
+    hospitalName: "Pune Adventist Hospital",
+    city: "Pune, Maharashtra",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-jalandhar",
+    hospitalId: "ruby-nelson-memorial-hospital-jalandhar",
+    hospitalName: "Ruby Nelson Memorial Hospital",
+    city: "Jalandhar, Punjab",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-ottapalam",
+    hospitalId: "sda-hospital-ottapalam",
+    hospitalName: "Seventh Day Adventist Hospital",
+    city: "Ottapalam, Kerala",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-shimla",
+    hospitalId: "simla-sanitarium-hospital-shimla",
+    hospitalName: "Simla Sanitarium & Hospital",
+    city: "Shimla, Himachal Pradesh",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-thanjavur",
+    hospitalId: "sda-hospital-thanjavur",
+    hospitalName: "Seventh Day Adventist Hospital",
+    city: "Thanjavur, Tamil Nadu",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-jengjal",
+    hospitalId: "amh-jengjal-garo-hills",
+    hospitalName: "Adventist Mission Hospital",
+    city: "Jengjal, Meghalaya",
+    directorName: null,
+    image: null
+  },
+  {
+    id: "md-falakata",
+    hospitalId: "gate-adventist-mission-hospital-falakata",
+    hospitalName: "GATE Adventist Mission Hospital",
+    city: "Falakata, West Bengal",
+    directorName: null,
+    image: null
+  }
+];

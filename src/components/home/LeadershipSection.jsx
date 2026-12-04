@@ -1,16 +1,15 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Users, 
   Phone, 
   Mail, 
-  ShieldCheck, 
-  Briefcase, 
-  FileText, 
   UserCheck,
-  Building
+  Building,
+  Stethoscope
 } from 'lucide-react';
 import SectionHeader from '../common/SectionHeader';
-import { LEADERSHIP_TEAM, TRUST_DETAILS } from '../../data/teamData';
+import { LEADERSHIP_TEAM, MEDICAL_DIRECTORS } from '../../data/teamData';
 
 export default function LeadershipSection() {
   const officers = LEADERSHIP_TEAM.filter(m => m.category === 'Officer');
@@ -21,8 +20,6 @@ export default function LeadershipSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader 
-          badge="Governance & Administration"
-          badgeColor="health"
           title="Leadership & Trust Management"
           subtitle="Governed by the Southern Asia Division of Seventh-day Adventists and dedicated executive officers."
         />
@@ -32,11 +29,6 @@ export default function LeadershipSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-health-50 text-health-700 text-xs font-bold uppercase tracking-wider border border-health-200">
-                <ShieldCheck className="w-4 h-4 text-health-600" />
-                <span>Legal Structure & Public Charity</span>
-              </div>
-              
               <h3 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
                 Ownership & Trust Constitution
               </h3>
@@ -49,10 +41,6 @@ export default function LeadershipSection() {
               <p className="text-slate-600 text-sm leading-relaxed">
                 Management of this institution is entrusted to a <strong>Board of Trustees / Management</strong> which carries out its responsibilities in harmony with the policies of the General Conference of Seventh-day Adventists, Southern Asia Division and the coordinating role of the Medical Trust of the Seventh-day Adventists.
               </p>
-
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 italic">
-                ℹ️ Official Board Notice: <em>"List of Trustees will be shared once it is finalized."</em>
-              </div>
             </div>
 
             <div className="lg:col-span-4 bg-navy-950 text-white p-6 rounded-2xl border border-navy-900 shadow-md space-y-4 text-xs">
@@ -195,6 +183,60 @@ export default function LeadershipSection() {
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Medical Directors (10 Hospitals — 5 cards per row on desktop, 2 rows) */}
+        <div className="mt-14 pt-12 border-t border-slate-200">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h3 className="text-xl font-bold text-navy-900">Medical Directors</h3>
+              <p className="text-xs text-slate-500">Clinical leadership across our 10 Medical Trust Hospitals</p>
+            </div>
+            <span className="text-[11px] font-medium text-slate-500">
+              Verified names & portraits will appear as provided by the Trust
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {MEDICAL_DIRECTORS.map((director) => (
+              <Link
+                key={director.id}
+                to={`/hospitals/${director.hospitalId}`}
+                className="group rounded-2xl bg-slate-50 border border-slate-200/90 hover:bg-white hover:border-health-400 hover:shadow-md transition-all duration-200 p-4 flex flex-col items-center text-center justify-between"
+              >
+                <div className="w-full flex flex-col items-center">
+                  <div className="w-20 h-20 rounded-full overflow-hidden bg-white border-2 border-slate-200 shadow-sm mb-3 flex items-center justify-center shrink-0">
+                    {director.image ? (
+                      <img
+                        src={director.image}
+                        alt={director.directorName || `${director.hospitalName} Medical Director`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <Stethoscope className="w-8 h-8 text-slate-400" />
+                    )}
+                  </div>
+
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-health-50 text-health-700 border border-health-100 mb-1.5">
+                    Medical Director
+                  </span>
+
+                  <h4 className="text-sm font-bold text-navy-900 leading-snug">
+                    {director.directorName || 'Name Pending'}
+                  </h4>
+                </div>
+
+                <div className="w-full pt-3 mt-3 border-t border-slate-200/80">
+                  <p className="text-xs font-semibold text-navy-800 group-hover:text-health-700 transition-colors leading-snug line-clamp-2">
+                    {director.hospitalName}
+                  </p>
+                  <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                    {director.city}
+                  </p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>

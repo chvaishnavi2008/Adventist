@@ -13,6 +13,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import SectionHeader from '../common/SectionHeader';
+import PartnerLogosSection from './PartnerLogosSection';
 import { MEDICAL_TRUST_HOSPITALS, NURSING_COLLEGE } from '../../data/hospitalsData';
 
 export default function ContactSection({ isStandalonePage = false }) {
@@ -60,6 +61,8 @@ export default function ContactSection({ isStandalonePage = false }) {
           title="Contact The Medical Trust"
           subtitle="Reach our administrative headquarters in Hosur, statutory registered office in Chennai, or any of our 10 network hospitals."
         />
+
+        <PartnerLogosSection />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
@@ -188,10 +191,6 @@ export default function ContactSection({ isStandalonePage = false }) {
           <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md">
             
             <div className="mb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-health-50 text-health-700 border border-health-200 mb-2">
-                <Mail className="w-3.5 h-3.5 text-health-600" />
-                <span>Direct Email Dispatch</span>
-              </div>
               <h3 className="text-xl font-bold text-navy-900">
                 Send an Inquiry to the Administrative Office
               </h3>
@@ -268,6 +267,8 @@ export default function ContactSection({ isStandalonePage = false }) {
                         </option>
                       ))}
                     </optgroup>
+                    <option value="Other Concerns">Other Concerns</option>
+                    <option value="General Enquiry">General Enquiry</option>
                   </select>
                 </div>
               </div>

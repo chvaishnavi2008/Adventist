@@ -11,17 +11,12 @@ export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-navy-950 text-white min-h-[580px] lg:min-h-[660px] flex items-center">
       
-      {/* Background High-Impact Healthcare Photography with Balanced Navy Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=2000&q=80" 
-          alt="Adventist Healthcare Clinical Setting" 
-          className="w-full h-full object-cover object-center opacity-45 lg:opacity-55"
-        />
-        {/* Directional Navy Gradient: Solid over text on the left, translucent over imagery on the right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/40 lg:to-navy-950/20" />
-        {/* Bottom subtle blend into following section */}
-        <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-navy-950/80 to-transparent pointer-events-none" />
+      {/* Clean Navy Healthcare Backdrop (No foreign signage) */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-health-950" />
+        <div className="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-health-500/15 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 w-[420px] h-[420px] rounded-full bg-sdaGreen-500/10 blur-3xl" />
+        <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-navy-950/80 to-transparent" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10 w-full">

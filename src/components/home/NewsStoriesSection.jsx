@@ -19,8 +19,6 @@ export default function NewsStoriesSection({ isStandalonePage = false }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader 
-          badge="Editorial & Mission Updates"
-          badgeColor="health"
           title="News, Stories & Mission Highlights"
           subtitle="Recent healthcare developments, community medical camps, and academic convocation updates across our institutions."
         />

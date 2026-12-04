@@ -216,18 +216,12 @@ export default function AboutPage() {
         <section id="leadership" className="space-y-12 pt-8 border-t border-slate-200">
           
           <SectionHeader
-            badge="Trust Administration"
-            badgeColor="amber"
             title="Leadership & Trust Governance"
             subtitle="Governed under the Southern Asia Division of Seventh-day Adventists (Trust Reg. 515 of 1999)."
           />
 
           {/* Ownership & Trust Box */}
           <div id="governance" className="bg-navy-900 text-white rounded-2xl p-8 border border-navy-800 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-health-500/20 text-health-300 text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4 text-health-400" />
-              <span>Public Charitable Trust Registration</span>
-            </div>
             <h3 className="text-2xl font-bold text-white">
               Ownership & Management Constitution
             </h3>
@@ -238,9 +232,6 @@ export default function AboutPage() {
             <p className="text-sm text-slate-300 leading-relaxed">
               Management of this institution is entrusted to a <strong>Board of Trustees / Management</strong> which carries out its responsibilities in harmony with the policies of the General Conference of Seventh-day Adventists, Southern Asia Division and the coordinating role of the Medical Trust of the Seventh-day Adventists.
             </p>
-            <div className="p-3 bg-navy-950 text-xs text-slate-400 rounded-xl italic">
-              ℹ️ Official Board Notice: <em>"List of Trustees will be shared once it is finalized."</em>
-            </div>
           </div>
 
           {/* Executive Officers Grid */}

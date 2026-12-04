@@ -43,8 +43,6 @@ export default function CareersEducationSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader 
-          badge="Education & Careers"
-          badgeColor="green"
           title="Nurturing Inspired Healthcare Professionals"
           subtitle="Empowering the next generation through the Seventh Day Adventist College of Nursing and fulfilling clinical careers."
         />
@@ -91,34 +89,48 @@ export default function CareersEducationSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 group">
-              <img 
-                src="/images/hospitals/college-of-nursing.jpg" 
-                alt="Seventh Day Adventist College of Nursing Campus, Ottapalam" 
-                className="w-full h-72 sm:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/20 p-6 flex flex-col justify-end text-white">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-sdaAmber-400">
-                  Ottapalam Academic Campus
-                </span>
-                <h4 className="text-lg font-bold text-white mt-1">
-                  Join the Nursing Ministry
-                </h4>
-                <p className="text-xs text-slate-200 mt-1 leading-relaxed">
-                  Admissions, prospectus & clinical residency inquiries via Ottapalam administration.
-                </p>
-                <div className="pt-3 mt-3 border-t border-white/20 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-300">
-                    📞 {NURSING_COLLEGE.phone}
+            <div className="lg:col-span-5 bg-navy-950 text-white rounded-2xl overflow-hidden shadow-xl border border-navy-800 flex flex-col">
+              <div className="relative h-44 sm:h-48 overflow-hidden group">
+                <img 
+                  src="/images/hospitals/college-of-nursing.jpg" 
+                  alt="Seventh Day Adventist College of Nursing Campus, Ottapalam" 
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent" />
+              </div>
+              <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow space-y-4">
+                <div className="space-y-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-sdaAmber-400 block">
+                    Academic Inquiries
                   </span>
-                  <Link 
-                    to="/nursing-college" 
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sdaGreen-600 hover:bg-sdaGreen-500 text-white text-xs font-bold transition-all shadow"
-                  >
-                    <span>View College</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <h4 className="text-xl font-extrabold text-white leading-snug">
+                    Join the Nursing Ministry
+                  </h4>
+                  <p className="text-sm text-slate-200 leading-relaxed">
+                    For admissions, prospectus, and clinical residency inquiries, connect with our Ottapalam administration.
+                  </p>
                 </div>
+                <div className="pt-4 border-t border-white/15 space-y-2.5 text-sm">
+                  <a
+                    href={`tel:${NURSING_COLLEGE.phone}`}
+                    className="block font-semibold text-white hover:text-health-300 transition-colors"
+                  >
+                    Phone: {NURSING_COLLEGE.phone}
+                  </a>
+                  <a
+                    href={`mailto:${NURSING_COLLEGE.email}`}
+                    className="block font-semibold text-health-300 hover:text-white transition-colors break-all"
+                  >
+                    Email: {NURSING_COLLEGE.email}
+                  </a>
+                </div>
+                <Link 
+                  to="/nursing-college" 
+                  className="inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-sdaGreen-600 hover:bg-sdaGreen-500 text-white text-sm font-bold transition-all shadow-md"
+                >
+                  <span>View College of Nursing</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
 
