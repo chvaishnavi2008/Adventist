@@ -12,8 +12,6 @@ import {
   Info,
   ShieldCheck
 } from 'lucide-react';
-import SectionHeader from '../common/SectionHeader';
-import PartnerLogosSection from './PartnerLogosSection';
 import { MEDICAL_TRUST_HOSPITALS, NURSING_COLLEGE } from '../../data/hospitalsData';
 
 export default function ContactSection({ isStandalonePage = false }) {
@@ -54,15 +52,6 @@ export default function ContactSection({ isStandalonePage = false }) {
   return (
     <section id="contact" className={`py-16 lg:py-24 ${isStandalonePage ? 'bg-slate-50' : 'bg-slate-50 border-t border-slate-200'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <SectionHeader 
-          badge="Direct Inquiries & Offices"
-          badgeColor="health"
-          title="Contact The Medical Trust"
-          subtitle="Reach our administrative headquarters in Hosur, statutory registered office in Chennai, or any of our 10 network hospitals."
-        />
-
-        <PartnerLogosSection />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           

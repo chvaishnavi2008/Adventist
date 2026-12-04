@@ -24,12 +24,6 @@ export default function HeroSection() {
           
           {/* Main Hero Text Content */}
           <div className="lg:col-span-8 space-y-6 text-left">
-            
-            {/* Division & Trust Identity Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-health-400/40 text-health-200 text-xs font-semibold tracking-wide shadow-sm backdrop-blur-sm">
-              <span className="w-2 h-2 rounded-full bg-sdaGreen-400 animate-pulse" />
-              <span>The Medical Trust of the Seventh-day Adventists (Adventist Health India)</span>
-            </div>
 
             {/* Exact Required Heading with Elegant Line Breaks */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[58px] font-extrabold tracking-tight text-white leading-[1.14] sm:leading-[1.12]">
@@ -156,14 +150,6 @@ export default function HeroSection() {
             </div>
           </div>
 
-        </div>
-
-        {/* 4 STATISTIC CONTAINERS (Preserved Layout, Clean Empty State) */}
-        <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div className="p-4 sm:p-5 min-h-[112px] sm:min-h-[120px] rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm hover:bg-white/15 transition-all" aria-hidden="true" />
-          <div className="p-4 sm:p-5 min-h-[112px] sm:min-h-[120px] rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm hover:bg-white/15 transition-all" aria-hidden="true" />
-          <div className="p-4 sm:p-5 min-h-[112px] sm:min-h-[120px] rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm hover:bg-white/15 transition-all" aria-hidden="true" />
-          <div className="p-4 sm:p-5 min-h-[112px] sm:min-h-[120px] rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm hover:bg-white/15 transition-all" aria-hidden="true" />
         </div>
 
       </div>
