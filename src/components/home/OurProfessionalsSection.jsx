@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Stethoscope, 
-  HeartHandshake, 
-  GraduationCap, 
-  CheckCircle, 
+import {
+  Stethoscope,
+  HeartHandshake,
+  GraduationCap,
+  CheckCircle,
   Sparkles,
   Award,
   Users2
@@ -42,8 +42,8 @@ export default function OurProfessionalsSection() {
   return (
     <section className="py-20 bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <SectionHeader 
+
+        <SectionHeader
           badge="Clinical Care & Ethics"
           badgeColor="health"
           title="Our Healthcare Professionals"
@@ -54,8 +54,8 @@ export default function OurProfessionalsSection() {
           {pillars.map((pillar, i) => {
             const Icon = pillar.icon;
             return (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-health-300 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
@@ -93,8 +93,8 @@ export default function OurProfessionalsSection() {
             </p>
           </div>
           <div className="shrink-0">
-            <Link 
-              to="/hospitals" 
+            <Link
+              to="/hospitals"
               className="px-6 py-3 rounded-xl bg-health-600 text-white font-semibold text-sm hover:bg-health-700 transition-colors shadow-md inline-block"
             >
               Consult Our Hospitals

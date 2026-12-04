@@ -45,6 +45,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Aizawl Adventist Hospital main campus building, Seventh-day Tlang, Chawnpui",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/aizawl.jpg",
+        title: "Aizawl Adventist Hospital — Main Campus",
+        caption: "Aizawl Adventist Hospital main campus building, Seventh-day Tlang, Chawnpui",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Aizawl Adventist Hospital — Secondary Facility View (Photo 2)",
+        caption: "Second official facility photograph for Aizawl Adventist Hospital awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 88.5, y: 48.0 }
   },
   {
@@ -88,6 +106,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Seventh Day Adventist Medical Centre main multi-speciality hospital entrance, Spencer Road, Bengaluru",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/bangalore.jpg",
+        title: "Seventh Day Adventist Medical Centre — Main Entrance",
+        caption: "Seventh Day Adventist Medical Centre main multi-speciality hospital entrance, Spencer Road, Bengaluru",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Seventh Day Adventist Medical Centre — Clinical Wing (Photo 2)",
+        caption: "Second official facility photograph for Seventh Day Adventist Medical Centre, Bengaluru awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 38.0, y: 76.5 }
   },
   {
@@ -130,6 +166,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Mattison Memorial Hospital patient care facility - Official photograph awaiting division upload",
     isAuthenticImage: false,
     imageBadge: "Representative Clinical Visual",
+    gallery: [
+      {
+        src: null,
+        title: "Mattison Memorial Hospital — Campus Exterior (Photo 1)",
+        caption: "Official campus exterior photograph for Mattison Memorial Hospital, Hapur awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      },
+      {
+        src: null,
+        title: "Mattison Memorial Hospital — Clinical Facility (Photo 2)",
+        caption: "Second official facility photograph for Mattison Memorial Hospital, Hapur awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 39.5, y: 31.0 }
   },
   {
@@ -172,6 +226,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Pune Adventist Hospital Hemkamal Life-Care facade and 24-Hour Casualty, Salisbury Park, Pune",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/pune.jpg",
+        title: "Pune Adventist Hospital — Main Building",
+        caption: "Pune Adventist Hospital Hemkamal Life-Care facade and 24-Hour Casualty, Salisbury Park, Pune",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Pune Adventist Hospital — Secondary Campus View (Photo 2)",
+        caption: "Second official facility photograph for Pune Adventist Hospital awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 32.5, y: 60.5 }
   },
   {
@@ -214,6 +286,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Ruby Nelson Memorial Hospital & Adventist Institute of Optometry building, Cantonment Road, Jalandhar",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/jalandhar.jpg",
+        title: "Ruby Nelson Memorial Hospital — Main Campus",
+        caption: "Ruby Nelson Memorial Hospital & Adventist Institute of Optometry building, Cantonment Road, Jalandhar",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Ruby Nelson Memorial Hospital — Eye Care & Clinical Wing (Photo 2)",
+        caption: "Second official facility photograph for Ruby Nelson Memorial Hospital, Jalandhar awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 31.0, y: 22.0 }
   },
   {
@@ -256,6 +346,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Seventh-day Adventist Hospital main entrance and outpatient reception facade, Ottapalam, Kerala",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/ottapalam.jpg",
+        title: "Seventh Day Adventist Hospital — Main Entrance",
+        caption: "Seventh-day Adventist Hospital main entrance and outpatient reception facade, Ottapalam, Kerala",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Seventh Day Adventist Hospital — Inpatient & ICU Campus (Photo 2)",
+        caption: "Second official facility photograph for Seventh Day Adventist Hospital, Ottapalam awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 34.5, y: 84.5 }
   },
   {
@@ -297,6 +405,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Simla Sanitarium & Hospital historic Carton House mountain campus, Chaura Maidan, Shimla",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/shimla.jpg",
+        title: "Simla Sanitarium & Hospital — Carton House",
+        caption: "Simla Sanitarium & Hospital historic Carton House mountain campus, Chaura Maidan, Shimla",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Simla Sanitarium & Hospital — Clinical & Therapy Wing (Photo 2)",
+        caption: "Second official facility photograph for Simla Sanitarium & Hospital awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 35.0, y: 18.0 }
   },
   {
@@ -338,6 +464,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Seventh-day Adventist Hospital illuminated entrance and premises, Thanjavur, Tamil Nadu",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/thanjavur.jpg",
+        title: "Seventh Day Adventist Hospital — Main Entrance",
+        caption: "Seventh-day Adventist Hospital illuminated entrance and premises, Thanjavur, Tamil Nadu",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Seventh Day Adventist Hospital — Campus View (Photo 2)",
+        caption: "Second official facility photograph for Seventh Day Adventist Hospital, Thanjavur awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 41.5, y: 85.0 }
   },
   {
@@ -378,6 +522,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "Adventist Mission Hospital / Jengjal Sub-Divisional Hospital front facility, West Garo Hills, Meghalaya",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/jengjal.jpg",
+        title: "Adventist Mission Hospital — Front Facility",
+        caption: "Adventist Mission Hospital / Jengjal Sub-Divisional Hospital front facility, West Garo Hills, Meghalaya",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "Adventist Mission Hospital — Campus & Outreach View (Photo 2)",
+        caption: "Second official facility photograph for Adventist Mission Hospital, Jengjal awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 80.5, y: 41.0 }
   },
   {
@@ -418,6 +580,24 @@ export const MEDICAL_TRUST_HOSPITALS = [
     imageCaption: "GATE Adventist Medical Centre building and entrance gate, Falakata, West Bengal",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
+    gallery: [
+      {
+        src: "/images/hospitals/falakata.jpg",
+        title: "GATE Adventist Mission Hospital — Main Building",
+        caption: "GATE Adventist Medical Centre building and entrance gate, Falakata, West Bengal",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
+      },
+      {
+        src: null,
+        title: "GATE Adventist Mission Hospital — Clinical Block (Photo 2)",
+        caption: "Second official facility photograph for GATE Adventist Mission Hospital, Falakata awaiting division archive upload.",
+        badge: "Official Photo Pending",
+        isAuthentic: false,
+        isPlaceholder: true
+      }
+    ],
     mapCoords: { x: 77.0, y: 35.5 }
   }
 ];

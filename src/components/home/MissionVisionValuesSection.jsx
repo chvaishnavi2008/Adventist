@@ -26,8 +26,6 @@ export default function MissionVisionValuesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader 
-          badge="Guiding Principles"
-          badgeColor="green"
           title="Mission, Vision & Core Values"
           subtitle="Our foundational commitments guiding every clinical consultation, procedure, and community outreach."
         />
@@ -35,45 +33,37 @@ export default function MissionVisionValuesSection() {
         {/* Vision & Mission Highlight Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
           
-          {/* Vision Card */}
-          <div className="relative rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 text-white p-8 sm:p-10 shadow-xl overflow-hidden flex flex-col justify-between border border-navy-800">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-health-500/10 rounded-full blur-3xl pointer-events-none" />
+          {/* Vision Card - Deep Navy Anchor */}
+          <div className="relative rounded-2xl bg-navy-950 text-white p-8 sm:p-10 shadow-lg overflow-hidden flex flex-col justify-start border border-navy-800 hover:border-health-500/50 transition-all">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-health-500/10 rounded-full blur-2xl pointer-events-none" />
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-health-500/20 text-health-300 text-xs font-bold uppercase tracking-wider mb-6 border border-health-500/30">
                 <Compass className="w-3.5 h-3.5 text-health-400" />
                 <span>Our Vision</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-4">
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-4">
                 Inspiring Healthier Lives
               </h3>
-              <p className="text-lg text-slate-200 leading-relaxed font-light italic">
+              <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-light italic">
                 "Our vision is to be a leading provider of quality healthcare with a commitment to educate the masses in healthy living."
               </p>
             </div>
-            <div className="pt-8 border-t border-navy-800 mt-6 flex items-center gap-3 text-xs text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-sdaAmber-400" />
-              <span>Preventive Lifestyle Medicine • Health Education for Communities</span>
-            </div>
           </div>
 
-          {/* Mission Card */}
-          <div className="relative rounded-2xl bg-gradient-to-br from-health-900 to-navy-900 text-white p-8 sm:p-10 shadow-xl overflow-hidden flex flex-col justify-between border border-health-800">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-sdaGreen-500/10 rounded-full blur-3xl pointer-events-none" />
+          {/* Mission Card - Luminous White Contrast */}
+          <div className="relative rounded-2xl bg-white text-navy-900 p-8 sm:p-10 shadow-sm hover:shadow-md overflow-hidden flex flex-col justify-start border-2 border-slate-200/90 hover:border-health-400 transition-all">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-sdaGreen-500/5 rounded-full blur-2xl pointer-events-none" />
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sdaGreen-500/20 text-sdaGreen-300 text-xs font-bold uppercase tracking-wider mb-6 border border-sdaGreen-500/30">
-                <Target className="w-3.5 h-3.5 text-sdaGreen-400" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sdaGreen-50 text-sdaGreen-800 text-xs font-bold uppercase tracking-wider mb-6 border border-sdaGreen-200">
+                <Target className="w-3.5 h-3.5 text-sdaGreen-600" />
                 <span>Our Mission</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-4">
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-navy-950 mb-4">
                 Wholistic Healthcare Across India
               </h3>
-              <p className="text-lg text-slate-200 leading-relaxed font-light italic">
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-light italic">
                 "The Mission of the Medical Trust of Seventh Day Adventists is, to establish, operate and support institutions across the country in providing wholistic healthcare facility by committed and inspired personnel."
               </p>
-            </div>
-            <div className="pt-8 border-t border-health-800 mt-6 flex items-center gap-3 text-xs text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-sdaGreen-400" />
-              <span>10 Hospitals • 1 Nursing College • Committed Personnel</span>
             </div>
           </div>
 

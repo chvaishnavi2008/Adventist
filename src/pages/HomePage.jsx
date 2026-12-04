@@ -3,7 +3,6 @@ import HeroSection from '../components/home/HeroSection';
 import TrustIntroSection from '../components/home/TrustIntroSection';
 import MissionVisionValuesSection from '../components/home/MissionVisionValuesSection';
 import HospitalListingSection from '../components/home/HospitalListingSection';
-import IndiaMapSection from '../components/home/IndiaMapSection';
 import LeadershipSection from '../components/home/LeadershipSection';
 import OurProfessionalsSection from '../components/home/OurProfessionalsSection';
 import CommunityMissionSection from '../components/home/CommunityMissionSection';
@@ -23,13 +22,10 @@ export default function HomePage() {
       {/* 3. Mission, Vision and Values */}
       <MissionVisionValuesSection />
 
-      {/* 4. Hospital Listing Section (10 Hospitals + Separate Nursing College) */}
+      {/* 4. Hospital Directory & Interactive India Location Map (10 Hospitals) */}
       <HospitalListingSection />
 
-      {/* 5. India Hospital Location Map */}
-      <IndiaMapSection />
-
-      {/* 6. Leadership and Management */}
+      {/* 5. Leadership and Management */}
       <LeadershipSection />
 
       {/* 7. Our Professionals */}

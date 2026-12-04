@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   Building2, 
@@ -10,6 +10,9 @@ import {
   Navigation, 
   ArrowLeft, 
   ArrowRight, 
+  ChevronLeft,
+  ChevronRight,
+  Camera,
   Calendar, 
   Bed, 
   ShieldCheck, 
@@ -23,12 +26,14 @@ import { MEDICAL_TRUST_HOSPITALS } from '../data/hospitalsData';
 export default function HospitalDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = useState(0);
 
   const hospitalIndex = MEDICAL_TRUST_HOSPITALS.findIndex(h => h.id === id);
   const hospital = MEDICAL_TRUST_HOSPITALS[hospitalIndex];
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setActiveSlide(0);
   }, [id]);
 
   if (!hospital) {
@@ -56,6 +61,38 @@ export default function HospitalDetailPage() {
   const prevHospital = MEDICAL_TRUST_HOSPITALS[(hospitalIndex - 1 + MEDICAL_TRUST_HOSPITALS.length) % MEDICAL_TRUST_HOSPITALS.length];
   const nextHospital = MEDICAL_TRUST_HOSPITALS[(hospitalIndex + 1) % MEDICAL_TRUST_HOSPITALS.length];
 
+  // Gallery slides (minimum 2 per hospital)
+  const slides = hospital.gallery && hospital.gallery.length >= 2
+    ? hospital.gallery
+    : [
+        {
+          src: hospital.isAuthenticImage ? hospital.image : null,
+          title: `${hospital.name} — Main Facility`,
+          caption: hospital.imageCaption,
+          badge: hospital.imageBadge,
+          isAuthentic: hospital.isAuthenticImage,
+          isPlaceholder: !hospital.isAuthenticImage
+        },
+        {
+          src: null,
+          title: `${hospital.name} — Secondary Campus View (Photo 2)`,
+          caption: `Second official facility photograph for ${hospital.name}, ${hospital.city} awaiting archive submission.`,
+          badge: 'Official Photo Pending',
+          isAuthentic: false,
+          isPlaceholder: true
+        }
+      ];
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const currentSlide = slides[activeSlide] || slides[0];
+
   return (
     <div className="bg-slate-50 min-h-screen pb-20">
       
@@ -72,13 +109,15 @@ export default function HospitalDetailPage() {
 
       {/* Hospital Hero Banner */}
       <div className="bg-navy-950 text-white py-12 lg:py-16 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-15">
-          <img 
-            src={hospital.image} 
-            alt="" 
-            className="w-full h-full object-cover"
-          />
-        </div>
+        {hospital.isAuthenticImage && (
+          <div className="absolute inset-0 opacity-15">
+            <img 
+              src={hospital.image} 
+              alt="" 
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
@@ -131,26 +170,119 @@ export default function HospitalDetailPage() {
           {/* Left Column (8 cols): Hospital Information, History & Specialties */}
           <div className="lg:col-span-8 space-y-8">
             
-            {/* Primary Hospital Image with Photo Disclosure */}
+            {/* Hospital Photo Gallery Slideshow (Minimum 2 Photos / Clear Placeholder) */}
             <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-              <div className="relative h-72 sm:h-96 w-full bg-slate-100">
-                <img 
-                  src={hospital.image} 
-                  alt={hospital.name} 
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute bottom-3 left-3 right-3 bg-navy-950/80 backdrop-blur-sm text-white p-3 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1 shadow-lg">
-                  <div>
-                    <span className="font-bold text-sdaAmber-400 block sm:inline mr-2">
-                      {hospital.imageBadge}:
-                    </span>
-                    <span>{hospital.imageCaption}</span>
+              <div className="relative h-72 sm:h-96 w-full bg-navy-950 group overflow-hidden">
+                {slides.map((slide, idx) => (
+                  <div
+                    key={idx}
+                    className={`absolute inset-0 transition-opacity duration-500 ease-in-out ${
+                      idx === activeSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                    }`}
+                  >
+                    {slide.isPlaceholder || !slide.src ? (
+                      <div className="w-full h-full bg-gradient-to-br from-slate-100 via-slate-50 to-navy-50 flex flex-col items-center justify-center p-8 text-center">
+                        <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-navy-700 mb-4">
+                          <Camera className="w-8 h-8 text-health-600" />
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold uppercase tracking-wider mb-2">
+                          <Info className="w-3.5 h-3.5" />
+                          <span>{slide.badge || 'Official Photo Pending'}</span>
+                        </span>
+                        <h3 className="text-base sm:text-lg font-bold text-navy-900 max-w-md">
+                          {slide.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-md leading-relaxed">
+                          {slide.caption}
+                        </p>
+                      </div>
+                    ) : (
+                      <img
+                        src={slide.src}
+                        alt={slide.title || hospital.name}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </div>
-                  {!hospital.isAuthenticImage && (
-                    <span className="text-[10px] text-slate-300 italic shrink-0">
-                      Official photo awaiting division archive update
-                    </span>
-                  )}
+                ))}
+
+                {/* Photo Count Pill */}
+                <div className="absolute top-3.5 right-3.5 z-20 px-3 py-1 rounded-full bg-navy-950/80 text-white text-xs font-semibold border border-white/15">
+                  Photo {activeSlide + 1} of {slides.length}
+                </div>
+
+                {/* Previous / Next Slide Controls */}
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Previous hospital photo"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-navy-950/75 hover:bg-navy-900 text-white border border-white/20 flex items-center justify-center shadow-lg transition-all hover:scale-105 focus:outline-none"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Next hospital photo"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-navy-950/75 hover:bg-navy-900 text-white border border-white/20 flex items-center justify-center shadow-lg transition-all hover:scale-105 focus:outline-none"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+
+                {/* Caption Bar (when showing authentic photo) */}
+                {!currentSlide.isPlaceholder && (
+                  <div className="absolute bottom-3 left-3 right-3 z-20 bg-navy-950/80 backdrop-blur-sm text-white p-3 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1 shadow-lg">
+                    <div>
+                      <span className="font-bold text-sdaAmber-400 block sm:inline mr-2">
+                        {currentSlide.badge}:
+                      </span>
+                      <span>{currentSlide.caption}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Gallery Controls Footer: Indicators & Slide Selectors */}
+              <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  {slides.map((slide, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 border ${
+                        idx === activeSlide
+                          ? 'bg-navy-900 text-white border-navy-900 shadow-sm'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-health-400'
+                      }`}
+                    >
+                      <span>Photo {idx + 1}</span>
+                      {slide.isPlaceholder && (
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded ${
+                          idx === activeSlide ? 'bg-amber-400/20 text-amber-200' : 'bg-amber-50 text-amber-700'
+                        }`}>
+                          Pending
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Dot Indicators */}
+                <div className="flex items-center gap-1.5" role="tablist" aria-label="Hospital photo indicators">
+                  {slides.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Select photo ${idx + 1}`}
+                      aria-selected={idx === activeSlide}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        idx === activeSlide ? 'w-6 bg-health-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                      }`}
+                    />
+                  ))}
                 </div>
               </div>
             </div>

@@ -91,26 +91,35 @@ export default function CareersEducationSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-gradient-to-br from-navy-900 to-navy-950 text-white p-7 rounded-2xl shadow-xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-sdaAmber-400">
-                Academic Inquiries
-              </span>
-              <h4 className="text-lg font-bold">
-                Join the Nursing Ministry
-              </h4>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                For admissions, syllabus, prospectus, and application guidelines, connect with our Ottapalam administration.
-              </p>
-              <div className="text-xs space-y-2 text-slate-200 pt-2 border-t border-navy-800">
-                <p>📞 Phone: {NURSING_COLLEGE.phone}</p>
-                <p>✉️ Email: {NURSING_COLLEGE.email}</p>
+            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 group">
+              <img 
+                src="/images/hospitals/college-of-nursing.jpg" 
+                alt="Seventh Day Adventist College of Nursing Campus, Ottapalam" 
+                className="w-full h-72 sm:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/20 p-6 flex flex-col justify-end text-white">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-sdaAmber-400">
+                  Ottapalam Academic Campus
+                </span>
+                <h4 className="text-lg font-bold text-white mt-1">
+                  Join the Nursing Ministry
+                </h4>
+                <p className="text-xs text-slate-200 mt-1 leading-relaxed">
+                  Admissions, prospectus & clinical residency inquiries via Ottapalam administration.
+                </p>
+                <div className="pt-3 mt-3 border-t border-white/20 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-slate-300">
+                    📞 {NURSING_COLLEGE.phone}
+                  </span>
+                  <Link 
+                    to="/nursing-college" 
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sdaGreen-600 hover:bg-sdaGreen-500 text-white text-xs font-bold transition-all shadow"
+                  >
+                    <span>View College</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
-              <Link 
-                to="/nursing-college" 
-                className="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-xl bg-sdaGreen-600 hover:bg-sdaGreen-700 text-white text-xs font-bold transition-all shadow-md"
-              >
-                View College of Nursing Page →
-              </Link>
             </div>
 
           </div>

@@ -16,6 +16,7 @@ import {
   Users
 } from 'lucide-react';
 import SectionHeader from '../components/common/SectionHeader';
+import HeritageSlideshow from '../components/common/HeritageSlideshow';
 import { LEADERSHIP_TEAM, CORE_VALUES, TRUST_DETAILS } from '../data/teamData';
 
 export default function AboutPage() {
@@ -90,17 +91,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img 
-                  src="/images/legacy-history.jpeg" 
-                  alt="James and Ellen White - Founders of Adventist Health" 
-                  className="w-full h-80 object-cover object-top"
-                />
-                <div className="p-4 bg-navy-950 text-white text-xs">
-                  <span className="font-bold text-sdaAmber-400 block">James & Ellen White (1866)</span>
-                  <p className="text-slate-300 mt-0.5">Founders who recognized the close link between physical, emotional, and spiritual wellbeing.</p>
-                </div>
-              </div>
+              <HeritageSlideshow heightClass="h-80 sm:h-96" />
 
               <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs text-slate-600 space-y-2">
                 <span className="font-bold text-navy-900 block text-sm">Worldwide Healthcare Network</span>

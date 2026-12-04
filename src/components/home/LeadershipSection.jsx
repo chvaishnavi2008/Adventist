@@ -28,34 +28,34 @@ export default function LeadershipSection() {
         />
 
         {/* Ownership & Trust Governance Card */}
-        <div id="ownership-management" className="mb-16 bg-navy-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-navy-800">
+        <div id="ownership-management" className="mb-16 bg-white text-navy-900 rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200/90 hover:border-health-300 transition-all">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-health-500/20 text-health-300 text-xs font-bold uppercase tracking-wider border border-health-500/30">
-                <ShieldCheck className="w-4 h-4 text-health-400" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-health-50 text-health-700 text-xs font-bold uppercase tracking-wider border border-health-200">
+                <ShieldCheck className="w-4 h-4 text-health-600" />
                 <span>Legal Structure & Public Charity</span>
               </div>
               
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
                 Ownership & Trust Constitution
               </h3>
               
-              <p className="text-slate-300 text-sm leading-relaxed">
-                The Medical Trust is a public charitable trust bearing <strong className="text-white underline decoration-health-400 underline-offset-4">Registration No. 515 of 1999</strong>. 
+              <p className="text-slate-600 text-sm leading-relaxed">
+                The Medical Trust is a public charitable trust bearing <strong className="text-navy-900 underline decoration-health-500 underline-offset-4">Registration No. 515 of 1999</strong>. 
                 This institution is owned and operated by the General Conference of Seventh-day Adventists, Southern Asia Division through its legally constituted agency, <strong>The Medical Trust of the Seventh-day Adventists</strong>.
               </p>
               
-              <p className="text-slate-300 text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 Management of this institution is entrusted to a <strong>Board of Trustees / Management</strong> which carries out its responsibilities in harmony with the policies of the General Conference of Seventh-day Adventists, Southern Asia Division and the coordinating role of the Medical Trust of the Seventh-day Adventists.
               </p>
 
-              <div className="p-3.5 rounded-xl bg-navy-950/80 border border-white/10 text-xs text-slate-400 italic">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 italic">
                 ℹ️ Official Board Notice: <em>"List of Trustees will be shared once it is finalized."</em>
               </div>
             </div>
 
-            <div className="lg:col-span-4 bg-navy-950 p-6 rounded-2xl border border-white/10 space-y-4 text-xs">
+            <div className="lg:col-span-4 bg-navy-950 text-white p-6 rounded-2xl border border-navy-900 shadow-md space-y-4 text-xs">
               <div className="text-xs font-bold text-sdaAmber-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Building className="w-4 h-4" />
                 <span>Statutory Summary</span>

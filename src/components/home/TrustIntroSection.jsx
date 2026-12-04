@@ -1,15 +1,7 @@
 import React from 'react';
-import { 
-  History, 
-  Heart, 
-  Sparkles, 
-  Building2, 
-  ShieldCheck, 
-  ArrowRight,
-  Globe2
-} from 'lucide-react';
 import SectionHeader from '../common/SectionHeader';
 import Button from '../common/Button';
+import HeritageSlideshow from '../common/HeritageSlideshow';
 
 export default function TrustIntroSection() {
   return (
@@ -17,44 +9,15 @@ export default function TrustIntroSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader 
-          badge="Our Heritage & Legacy"
-          badgeColor="health"
           title="Rooted in Faith, Pioneering Wholistic Medicine"
           subtitle="From Battle Creek in 1866 to 10 hospitals and 1 nursing college across India today."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* Left Column: Visual Storytelling */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-100 bg-slate-50 group">
-              <img 
-                src="/images/legacy-history.jpeg" 
-                alt="Seventh-day Adventist Health Legacy & Founders" 
-                className="w-full h-72 object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent flex items-end p-6">
-                <div>
-                  <span className="text-xs uppercase tracking-wider text-sdaAmber-400 font-bold">1866 Battle Creek Foundation</span>
-                  <p className="text-white text-sm font-semibold mt-1">
-                    James & Ellen White's vision: treating disease and teaching prevention through wholistic lifestyle.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Trust Highlight Box */}
-            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-              <div className="p-3 bg-health-50 rounded-xl text-health-600 shrink-0">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-navy-900">Registration No. 515 of 1999</h4>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  The Medical Trust is a legally constituted public charitable trust owned and operated by the General Conference of Seventh-day Adventists, Southern Asia Division.
-                </p>
-              </div>
-            </div>
+          {/* Left Column: Historical Adventist Heritage Slideshow */}
+          <div className="lg:col-span-5">
+            <HeritageSlideshow heightClass="h-80 sm:h-96" />
           </div>
 
           {/* Right Column: Historical Narrative from Reference Source */}
