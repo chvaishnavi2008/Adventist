@@ -326,11 +326,11 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Medical Directors & Hospital Leadership */}
+            {/* Medical Directors / Administration */}
             <div className="pt-8 border-t border-slate-200 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-xl font-bold text-navy-900">Medical Directors & Hospital Leadership</h3>
+                  <h3 className="text-xl font-bold text-navy-900">Medical Directors / Administration</h3>
                   <p className="text-xs text-slate-500">Clinical and administrative leadership across our 10 Medical Trust Hospitals</p>
                 </div>
                 <span className="text-[11px] font-medium text-slate-500">

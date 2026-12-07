@@ -212,11 +212,11 @@ export default function LeadershipSection() {
           </div>
         </div>
 
-        {/* Medical Directors & Hospital Leadership (10 Hospitals — 5 cards per row on desktop, 2 rows) */}
+        {/* Medical Directors / Administration (10 Hospitals — 5 cards per row on desktop, 2 rows) */}
         <div className="mt-14 pt-12 border-t border-slate-200">
           <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h3 className="text-xl font-bold text-navy-900">Medical Directors & Hospital Leadership</h3>
+              <h3 className="text-xl font-bold text-navy-900">Medical Directors / Administration</h3>
               <p className="text-xs text-slate-500">Clinical and administrative leadership across our 10 Medical Trust Hospitals</p>
             </div>
             <span className="text-[11px] font-medium text-slate-500">
