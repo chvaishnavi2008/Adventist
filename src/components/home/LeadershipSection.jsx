@@ -212,15 +212,15 @@ export default function LeadershipSection() {
           </div>
         </div>
 
-        {/* Medical Directors (10 Hospitals — 5 cards per row on desktop, 2 rows) */}
+        {/* Medical Directors & Hospital Leadership (10 Hospitals — 5 cards per row on desktop, 2 rows) */}
         <div className="mt-14 pt-12 border-t border-slate-200">
           <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h3 className="text-xl font-bold text-navy-900">Medical Directors</h3>
-              <p className="text-xs text-slate-500">Clinical leadership across our 10 Medical Trust Hospitals</p>
+              <h3 className="text-xl font-bold text-navy-900">Medical Directors & Hospital Leadership</h3>
+              <p className="text-xs text-slate-500">Clinical and administrative leadership across our 10 Medical Trust Hospitals</p>
             </div>
             <span className="text-[11px] font-medium text-slate-500">
-              Verified names & portraits will appear as provided by the Trust
+              Official Trust Directory • March 2026
             </span>
           </div>
 
@@ -232,7 +232,7 @@ export default function LeadershipSection() {
                 className="group rounded-2xl bg-slate-50 border border-slate-200/90 hover:bg-white hover:border-health-400 hover:shadow-md transition-all duration-200 p-4 flex flex-col items-center text-center justify-between"
               >
                 <div className="w-full flex flex-col items-center">
-                  <div className="w-20 h-20 rounded-full overflow-hidden bg-white border-2 border-slate-200 shadow-sm mb-3 flex items-center justify-center shrink-0">
+                  <div className="w-16 h-16 rounded-full overflow-hidden bg-white border-2 border-slate-200 shadow-sm mb-3 flex items-center justify-center shrink-0">
                     {director.image ? (
                       <img
                         src={director.image}
@@ -240,17 +240,39 @@ export default function LeadershipSection() {
                         className="w-full h-full object-cover object-top"
                       />
                     ) : (
-                      <Stethoscope className="w-8 h-8 text-slate-400" />
+                      <Stethoscope className="w-7 h-7 text-health-600" />
                     )}
                   </div>
 
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-health-50 text-health-700 border border-health-100 mb-1.5">
-                    Medical Director
+                    {director.roleLabel || 'Medical Director'}
                   </span>
 
                   <h4 className="text-sm font-bold text-navy-900 leading-snug">
-                    {director.directorName || 'Name Pending'}
+                    {director.directorName || 'To Be Announced'}
                   </h4>
+
+                  {director.additionalLeaders && director.additionalLeaders.length > 0 && (
+                    <div className="mt-2 space-y-1 w-full">
+                      {director.additionalLeaders.map((leader, idx) => (
+                        <div key={idx} className="text-[11px] leading-tight">
+                          <span className="font-semibold text-navy-800 block">{leader.name}</span>
+                          <span className="text-[10px] text-slate-500">{leader.role}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {(director.businessManager || director.nursingLead) && (
+                    <div className="mt-2.5 pt-2 border-t border-slate-200/70 w-full space-y-1 text-[10px] text-slate-600 leading-snug">
+                      {director.businessManager && (
+                        <p className="line-clamp-2">{director.businessManager}</p>
+                      )}
+                      {director.nursingLead && (
+                        <p className="line-clamp-2 text-slate-500">{director.nursingLead}</p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="w-full pt-3 mt-3 border-t border-slate-200/80">

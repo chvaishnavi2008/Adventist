@@ -326,15 +326,15 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Medical Directors */}
+            {/* Medical Directors & Hospital Leadership */}
             <div className="pt-8 border-t border-slate-200 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-xl font-bold text-navy-900">Medical Directors</h3>
-                  <p className="text-xs text-slate-500">Clinical leadership across our 10 Medical Trust Hospitals</p>
+                  <h3 className="text-xl font-bold text-navy-900">Medical Directors & Hospital Leadership</h3>
+                  <p className="text-xs text-slate-500">Clinical and administrative leadership across our 10 Medical Trust Hospitals</p>
                 </div>
                 <span className="text-[11px] font-medium text-slate-500">
-                  Verified names & portraits will appear as provided by the Trust
+                  Official Trust Directory • March 2026
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -346,12 +346,36 @@ export default function AboutPage() {
                   >
                     <div className="w-full flex flex-col items-center">
                       <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-200 mb-3 flex items-center justify-center">
-                        <Stethoscope className="w-7 h-7 text-slate-400" />
+                        <Stethoscope className="w-7 h-7 text-health-600" />
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-health-50 text-health-700 border border-health-100 mb-1.5">
-                        Medical Director
+                        {director.roleLabel || 'Medical Director'}
                       </span>
-                      <h4 className="text-sm font-bold text-navy-900">{director.directorName || 'Name Pending'}</h4>
+                      <h4 className="text-sm font-bold text-navy-900 leading-snug">
+                        {director.directorName || 'To Be Announced'}
+                      </h4>
+
+                      {director.additionalLeaders && director.additionalLeaders.length > 0 && (
+                        <div className="mt-2 space-y-1 w-full">
+                          {director.additionalLeaders.map((leader, idx) => (
+                            <div key={idx} className="text-[11px] leading-tight">
+                              <span className="font-semibold text-navy-800 block">{leader.name}</span>
+                              <span className="text-[10px] text-slate-500">{leader.role}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {(director.businessManager || director.nursingLead) && (
+                        <div className="mt-2.5 pt-2 border-t border-slate-100 w-full space-y-1 text-[10px] text-slate-600 leading-snug">
+                          {director.businessManager && (
+                            <p className="line-clamp-2">{director.businessManager}</p>
+                          )}
+                          {director.nursingLead && (
+                            <p className="line-clamp-2 text-slate-500">{director.nursingLead}</p>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <div className="w-full pt-3 mt-3 border-t border-slate-100">
                       <p className="text-xs font-semibold text-navy-800 group-hover:text-health-700 leading-snug line-clamp-2">

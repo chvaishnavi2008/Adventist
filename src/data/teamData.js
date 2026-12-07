@@ -154,7 +154,11 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "aizawl-adventist-hospital",
     hospitalName: "Aizawl Adventist Hospital",
     city: "Aizawl, Mizoram",
-    directorName: null,
+    directorName: "Dr. Eileen Lalrinpuii",
+    roleLabel: "Medical Director",
+    additionalLeaders: [],
+    businessManager: "Mr. K Lalthiangahima (Business Manager)",
+    nursingLead: "Mrs. Vanlalthuami (Nursing Supervisor) • Mrs. Lalruatkimi Pautu (General Supervisor)",
     image: null
   },
   {
@@ -162,7 +166,11 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "sda-medical-centre-bangalore",
     hospitalName: "Seventh Day Adventist Medical Centre",
     city: "Bengaluru, Karnataka",
-    directorName: null,
+    directorName: "Dr. Rajkumar Ch",
+    roleLabel: "Medical Director",
+    additionalLeaders: [],
+    businessManager: "Mr. Saji Varghese (Business Manager)",
+    nursingLead: "Mrs. Mary Grace (Nursing Superintendent) • Mrs. Susheela Grace (Deputy Superintendent)",
     image: null
   },
   {
@@ -170,7 +178,13 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "mattison-memorial-hospital-hapur",
     hospitalName: "Mattison Memorial Hospital",
     city: "Hapur, Uttar Pradesh",
-    directorName: null,
+    directorName: "Dr. Jacob Prabhakar",
+    roleLabel: "Additional Medical Director",
+    additionalLeaders: [
+      { name: "Dr. Cliford John", role: "Chief Medical Officer (CMO)" }
+    ],
+    businessManager: "Mr. Sudhakar Avirala (Business Manager)",
+    nursingLead: null,
     image: null
   },
   {
@@ -178,7 +192,13 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "pune-adventist-hospital",
     hospitalName: "Pune Adventist Hospital",
     city: "Pune, Maharashtra",
-    directorName: null,
+    directorName: "Pr. Vijay Sathe",
+    roleLabel: "Administrator",
+    additionalLeaders: [
+      { name: "Dr. Rahul Willian", role: "Chief Medical Officer (CMO)" }
+    ],
+    businessManager: "Mr. Karal Raj R (Business Manager)",
+    nursingLead: "Sr. Shantilata Mishal (Nursing Superintendent) • Reena Charan Stanley",
     image: null
   },
   {
@@ -186,7 +206,11 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "ruby-nelson-memorial-hospital-jalandhar",
     hospitalName: "Ruby Nelson Memorial Hospital",
     city: "Jalandhar, Punjab",
-    directorName: null,
+    directorName: "Dr. Jacob Prabhakar C",
+    roleLabel: "Medical Director",
+    additionalLeaders: [],
+    businessManager: "Mr. S Raja Samuel (Business Manager)",
+    nursingLead: null,
     image: null
   },
   {
@@ -194,7 +218,11 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "sda-hospital-ottapalam",
     hospitalName: "Seventh Day Adventist Hospital",
     city: "Ottapalam, Kerala",
-    directorName: null,
+    directorName: "Dr. Abraham Mathew",
+    roleLabel: "Medical Director",
+    additionalLeaders: [],
+    businessManager: "Mr. Alexander Thangaraj (Business Manager)",
+    nursingLead: "Sr. Manikutty Shaji (Nursing Superintendent) • Mrs. Sheeba George (Assistant Nursing Superintendent)",
     image: null
   },
   {
@@ -202,7 +230,13 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "simla-sanitarium-hospital-shimla",
     hospitalName: "Simla Sanitarium & Hospital",
     city: "Shimla, Himachal Pradesh",
-    directorName: null,
+    directorName: "Dr. Jacob Prabhakar",
+    roleLabel: "Additional Medical Director",
+    additionalLeaders: [
+      { name: "Dr. Sam Gnanaraj", role: "Chief Medical Officer (CMO)" }
+    ],
+    businessManager: null,
+    nursingLead: null,
     image: null
   },
   {
@@ -211,6 +245,10 @@ export const MEDICAL_DIRECTORS = [
     hospitalName: "Seventh Day Adventist Hospital",
     city: "Thanjavur, Tamil Nadu",
     directorName: null,
+    roleLabel: "Medical Director",
+    additionalLeaders: [],
+    businessManager: null,
+    nursingLead: null,
     image: null
   },
   {
@@ -218,7 +256,11 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "amh-jengjal-garo-hills",
     hospitalName: "Adventist Mission Hospital",
     city: "Jengjal, Meghalaya",
-    directorName: null,
+    directorName: "Dr. Paul P Francis",
+    roleLabel: "Medical Director (Honorary)",
+    additionalLeaders: [],
+    businessManager: "Mr. Dickhy A Marak (Assistant Business Manager)",
+    nursingLead: "Sophia P (Nursing Incharge)",
     image: null
   },
   {
@@ -226,7 +268,11 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "gate-adventist-mission-hospital-falakata",
     hospitalName: "GATE Adventist Mission Hospital",
     city: "Falakata, West Bengal",
-    directorName: null,
+    directorName: "Mr. Jinsung Bae",
+    roleLabel: "Administrator",
+    additionalLeaders: [],
+    businessManager: "Sayan Biswas (Accountant)",
+    nursingLead: null,
     image: null
   }
 ];

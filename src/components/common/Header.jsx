@@ -47,7 +47,15 @@ export default function Header() {
       
       {/* LEVEL 1: Top Information Bar (Sterling Hospitals Inspired) */}
       <div className="bg-navy-950 text-slate-300 text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-navy-800">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-end items-center gap-3">
+        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+          
+          {/* Left: Organization */}
+          <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-[11px] sm:text-xs">
+            <span className="flex items-center gap-1.5 text-slate-200 font-medium">
+              <span className="w-2 h-2 rounded-full bg-sdaGreen-500 animate-pulse" />
+              Medical Trust of the Seventh-day Adventists
+            </span>
+          </div>
 
           {/* Right: Verified Reception Phone & Division Affiliation */}
           <div className="flex items-center gap-5 text-[11px] sm:text-xs">

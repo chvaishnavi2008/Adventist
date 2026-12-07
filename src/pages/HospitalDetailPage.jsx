@@ -19,9 +19,11 @@ import {
   CheckCircle2,
   Stethoscope,
   Info,
-  Clock
+  Clock,
+  Users
 } from 'lucide-react';
 import { MEDICAL_TRUST_HOSPITALS } from '../data/hospitalsData';
+import { MEDICAL_DIRECTORS } from '../data/teamData';
 
 export default function HospitalDetailPage() {
   const { id } = useParams();
@@ -30,6 +32,7 @@ export default function HospitalDetailPage() {
 
   const hospitalIndex = MEDICAL_TRUST_HOSPITALS.findIndex(h => h.id === id);
   const hospital = MEDICAL_TRUST_HOSPITALS[hospitalIndex];
+  const hospitalLeadership = MEDICAL_DIRECTORS.find(d => d.hospitalId === id);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -342,6 +345,58 @@ export default function HospitalDetailPage() {
                 ))}
               </div>
             </div>
+
+            {/* Hospital Administration & Clinical Leadership */}
+            {hospitalLeadership && (hospitalLeadership.directorName || hospitalLeadership.businessManager || hospitalLeadership.nursingLead) && (
+              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+                <h3 className="text-lg font-bold text-navy-900 flex items-center gap-2">
+                  <Users className="w-5 h-5 text-health-600" />
+                  <span>Hospital Leadership & Officers</span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {hospitalLeadership.directorName && (
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-health-700 block">
+                        {hospitalLeadership.roleLabel || 'Medical Director'}
+                      </span>
+                      <span className="text-sm font-bold text-navy-900 mt-0.5 block">
+                        {hospitalLeadership.directorName}
+                      </span>
+                    </div>
+                  )}
+                  {hospitalLeadership.additionalLeaders?.map((leader, idx) => (
+                    <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-health-700 block">
+                        {leader.role}
+                      </span>
+                      <span className="text-sm font-bold text-navy-900 mt-0.5 block">
+                        {leader.name}
+                      </span>
+                    </div>
+                  ))}
+                  {hospitalLeadership.businessManager && (
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                        Administration / Finance
+                      </span>
+                      <span className="text-xs font-semibold text-navy-900 mt-0.5 block">
+                        {hospitalLeadership.businessManager}
+                      </span>
+                    </div>
+                  )}
+                  {hospitalLeadership.nursingLead && (
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 sm:col-span-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-sdaGreen-700 block">
+                        Nursing Administration
+                      </span>
+                      <span className="text-xs font-semibold text-navy-900 mt-0.5 block">
+                        {hospitalLeadership.nursingLead}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
 
           </div>
 
