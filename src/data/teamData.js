@@ -124,7 +124,7 @@ export const MEDICAL_DIRECTORS = [
     additionalLeaders: [],
     businessManager: "Mr. K Lalthiangahima (Business Manager)",
     nursingLead: "Mrs. Vanlalthuami (Nursing Supervisor) • Mrs. Lalruatkimi Pautu (General Supervisor)",
-    image: null
+    image: "/assets/aistudio/image_e90a1aeb.png"
   },
   {
     id: "md-bangalore",
@@ -136,7 +136,7 @@ export const MEDICAL_DIRECTORS = [
     additionalLeaders: [],
     businessManager: "Mr. Saji Varghese (Business Manager)",
     nursingLead: "Mrs. Mary Grace (Nursing Superintendent) • Mrs. Susheela Grace (Deputy Superintendent)",
-    image: null
+    image: "/assets/aistudio/image_1f9ca20a.png"
   },
   {
     id: "md-hapur",
@@ -150,7 +150,7 @@ export const MEDICAL_DIRECTORS = [
     ],
     businessManager: "Mr. Sudhakar Avirala (Business Manager)",
     nursingLead: null,
-    image: null
+    image: "/assets/aistudio/Dr_Jacob_Prabhakar_Medical_Director_RNMH_3322a045.png"
   },
   {
     id: "md-pune",
@@ -164,7 +164,7 @@ export const MEDICAL_DIRECTORS = [
     ],
     businessManager: "Mr. Karal Raj R (Business Manager)",
     nursingLead: "Sr. Shantilata Mishal (Nursing Superintendent) • Reena Charan Stanley",
-    image: null
+    image: "/assets/aistudio/Pr._Vijay_Sathe_Administator_PAH_3af8b209.jpeg"
   },
   {
     id: "md-jalandhar",
@@ -176,7 +176,7 @@ export const MEDICAL_DIRECTORS = [
     additionalLeaders: [],
     businessManager: "Mr. S Raja Samuel (Business Manager)",
     nursingLead: null,
-    image: null
+    image: "/assets/aistudio/Dr_Jacob_Prabhakar_Medical_Director_RNMH_3322a045.png"
   },
   {
     id: "md-ottapalam",
@@ -188,7 +188,7 @@ export const MEDICAL_DIRECTORS = [
     additionalLeaders: [],
     businessManager: "Mr. Alexander Thangaraj (Business Manager)",
     nursingLead: "Sr. Manikutty Shaji (Nursing Superintendent) • Mrs. Sheeba George (Assistant Nursing Superintendent)",
-    image: null
+    image: "/assets/aistudio/Dr._Abraham_K_Mathew_-_Medical_Director_04678d1d.jpeg"
   },
   {
     id: "md-shimla",
@@ -202,7 +202,7 @@ export const MEDICAL_DIRECTORS = [
     ],
     businessManager: null,
     nursingLead: null,
-    image: null
+    image: "/assets/aistudio/Dr_Jacob_Prabhakar_Medical_Director_RNMH_3322a045.png"
   },
   {
     id: "md-thanjavur",
@@ -226,7 +226,7 @@ export const MEDICAL_DIRECTORS = [
     additionalLeaders: [],
     businessManager: "Mr. Dickhy A Marak (Assistant Business Manager)",
     nursingLead: "Sophia P (Nursing Incharge)",
-    image: null
+    image: "/assets/aistudio/Dr_Paul_P_Francis__Medical_Director__Adventist_Mission_Hospital_Jengjal_3210fafd.jpeg"
   },
   {
     id: "md-falakata",

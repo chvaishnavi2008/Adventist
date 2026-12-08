@@ -355,13 +355,24 @@ export default function HospitalDetailPage() {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {hospitalLeadership.directorName && (
-                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-health-700 block">
-                        {hospitalLeadership.roleLabel || 'Medical Director'}
-                      </span>
-                      <span className="text-sm font-bold text-navy-900 mt-0.5 block">
-                        {hospitalLeadership.directorName}
-                      </span>
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+                      {hospitalLeadership.image && (
+                        <div className="w-12 h-12 rounded-full overflow-hidden bg-white border border-slate-200 shrink-0">
+                          <img
+                            src={hospitalLeadership.image}
+                            alt={hospitalLeadership.directorName}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-health-700 block">
+                          {hospitalLeadership.roleLabel || 'Medical Director'}
+                        </span>
+                        <span className="text-sm font-bold text-navy-900 mt-0.5 block">
+                          {hospitalLeadership.directorName}
+                        </span>
+                      </div>
                     </div>
                   )}
                   {hospitalLeadership.additionalLeaders?.map((leader, idx) => (

@@ -312,8 +312,16 @@ export default function AboutPage() {
                     className="group rounded-2xl bg-white border border-slate-200 hover:border-health-400 hover:shadow-md transition-all p-4 flex flex-col items-center text-center justify-between shadow-sm"
                   >
                     <div className="w-full flex flex-col items-center">
-                      <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-200 mb-3 flex items-center justify-center">
-                        <Stethoscope className="w-7 h-7 text-health-600" />
+                      <div className="w-16 h-16 rounded-full overflow-hidden bg-slate-50 border border-slate-200 mb-3 flex items-center justify-center shrink-0">
+                        {director.image ? (
+                          <img
+                            src={director.image}
+                            alt={director.directorName || `${director.hospitalName} Medical Director`}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        ) : (
+                          <Stethoscope className="w-7 h-7 text-health-600" />
+                        )}
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-health-50 text-health-700 border border-health-100 mb-1.5">
                         {director.roleLabel || 'Medical Director'}

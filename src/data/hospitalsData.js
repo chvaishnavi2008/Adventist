@@ -162,18 +162,18 @@ export const MEDICAL_TRUST_HOSPITALS = [
     website: null,
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=Mattison+Memorial+Hospital+Bulandshahr+Road+Hapur+Uttar+Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed",
     googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Mattison+Memorial+Hospital+Bulandshahr+Road+Hapur+Uttar+Pradesh",
-    image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1000&q=80",
-    imageCaption: "Mattison Memorial Hospital patient care facility - Official photograph awaiting division upload",
-    isAuthenticImage: false,
-    imageBadge: "Representative Clinical Visual",
+    image: "/assets/aistudio/image_c1fae6ac.png",
+    imageCaption: "Mattison Memorial Hospital & Dental Clinic facade, Bulandshahr Road, Hapur",
+    isAuthenticImage: true,
+    imageBadge: "Verified Facility Photo",
     gallery: [
       {
-        src: null,
-        title: "Mattison Memorial Hospital — Campus Exterior (Photo 1)",
-        caption: "Official campus exterior photograph for Mattison Memorial Hospital, Hapur awaiting division archive upload.",
-        badge: "Official Photo Pending",
-        isAuthentic: false,
-        isPlaceholder: true
+        src: "/assets/aistudio/image_c1fae6ac.png",
+        title: "Mattison Memorial Hospital — Main Building",
+        caption: "Mattison Memorial Hospital & Dental Clinic facade, Bulandshahr Road, Hapur",
+        badge: "Verified Facility Photo",
+        isAuthentic: true,
+        isPlaceholder: false
       },
       {
         src: null,
@@ -401,13 +401,13 @@ export const MEDICAL_TRUST_HOSPITALS = [
     website: "https://www.sanitariumsimla.org",
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=Simla+Sanitarium+Hospital+Cart+Road+Shimla&t=&z=15&ie=UTF8&iwloc=&output=embed",
     googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Simla+Sanitarium+Hospital+Cart+Road+Shimla",
-    image: "/images/hospitals/shimla.jpg",
+    image: "/assets/aistudio/image_f53b5de9.png",
     imageCaption: "Simla Sanitarium & Hospital historic Carton House mountain campus, Chaura Maidan, Shimla",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
     gallery: [
       {
-        src: "/images/hospitals/shimla.jpg",
+        src: "/assets/aistudio/image_f53b5de9.png",
         title: "Simla Sanitarium & Hospital — Carton House",
         caption: "Simla Sanitarium & Hospital historic Carton House mountain campus, Chaura Maidan, Shimla",
         badge: "Verified Facility Photo",
