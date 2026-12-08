@@ -133,7 +133,9 @@ export const MEDICAL_DIRECTORS = [
     city: "Bengaluru, Karnataka",
     directorName: "Dr. Rajkumar Ch",
     roleLabel: "Medical Director",
-    additionalLeaders: [],
+    additionalLeaders: [
+      { name: "Dr. Edwin Raj Talari", role: "Chief Medical Officer (CMO)" }
+    ],
     businessManager: "Mr. Saji Varghese (Business Manager)",
     nursingLead: "Mrs. Mary Grace (Nursing Superintendent) • Mrs. Susheela Grace (Deputy Superintendent)",
     image: "/assets/aistudio/image_1f9ca20a.png"
