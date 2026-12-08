@@ -30,7 +30,7 @@ export default function Footer() {
                 The Medical Trust of the Seventh-day Adventists
               </h3>
               <p className="text-xs sm:text-sm text-slate-400">
-                Adventist Health India • Public Charitable Trust Reg. No. 515 of 1999
+                Adventist Health India
               </p>
             </div>
           </div>
@@ -179,10 +179,6 @@ export default function Footer() {
                 Advent Tech
               </a>
             </span>
-            <span className="text-slate-700">|</span>
-            <Link to="/about#governance" className="hover:text-white transition-colors">
-              Trust Governance
-            </Link>
           </div>
         </div>
       </div>
