@@ -13,6 +13,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import SectionHeader from '../common/SectionHeader';
+import IndiaSvgMap from './IndiaSvgMap';
 import { MEDICAL_TRUST_HOSPITALS, NURSING_COLLEGE } from '../../data/hospitalsData';
 
 export default function IndiaMapSection() {
@@ -56,80 +57,12 @@ export default function IndiaMapSection() {
               </div>
             </div>
 
-            {/* Map Container */}
-            <div className="relative w-full aspect-[4/4.2] bg-gradient-to-b from-slate-50 to-health-50/20 rounded-2xl border border-slate-100 flex items-center justify-center overflow-hidden p-4">
-              
-              {/* Background Reference Map Graphic Layer */}
-              <img 
-                src="/images/reference-map.png" 
-                alt="Map of India Locations" 
-                className="absolute inset-0 w-full h-full object-contain opacity-25 pointer-events-none mix-blend-multiply"
-              />
-
-              {/* Geo Pins Overlay */}
-              <div className="absolute inset-0 w-full h-full">
-                {allMapItems.map((item) => {
-                  const isActive = activeFacility.id === item.id;
-                  const isNursing = item.isNursing;
-
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => setActiveFacility(item)}
-                      style={{
-                        left: `${item.mapCoords.x}%`,
-                        top: `${item.mapCoords.y}%`
-                      }}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 group focus:outline-none z-20 cursor-pointer"
-                      title={`${item.name} (${item.city})`}
-                    >
-                      <div className="relative flex flex-col items-center">
-                        {/* Ping indicator when active */}
-                        {isActive && (
-                          <span className={`absolute -inset-1 rounded-full animate-ping opacity-75 ${
-                            isNursing ? 'bg-sdaGreen-400' : 'bg-health-400'
-                          }`} />
-                        )}
-
-                        {/* Pin Dot / Icon */}
-                        <div className={`w-6 h-6 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-125 ${
-                          isActive 
-                            ? (isNursing ? 'bg-sdaGreen-600 text-white ring-4 ring-sdaGreen-200 scale-125' : 'bg-navy-900 text-white ring-4 ring-health-200 scale-125')
-                            : (isNursing ? 'bg-sdaGreen-500 text-white hover:bg-sdaGreen-600' : 'bg-health-600 text-white hover:bg-health-700')
-                        }`}>
-                          {isNursing ? (
-                            <GraduationCap className="w-3.5 h-3.5" />
-                          ) : (
-                            <MapPin className="w-3.5 h-3.5" />
-                          )}
-                        </div>
-
-                        {/* City Label Badge */}
-                        <span className={`mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap transition-all ${
-                          isActive 
-                            ? 'bg-navy-900 text-white ring-1 ring-white/20' 
-                            : 'bg-white/95 text-slate-800 border border-slate-200 group-hover:bg-health-600 group-hover:text-white'
-                        }`}>
-                          {item.city}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Map Helper Callout */}
-              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm p-2.5 rounded-xl border border-slate-200/80 text-[11px] shadow-sm max-w-[220px]">
-                <div className="font-bold text-navy-900 mb-1 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-sdaAmber-500" />
-                  <span>Interactive Selection</span>
-                </div>
-                <p className="text-slate-500 text-[10px] leading-tight">
-                  Click any pin on the map or hospital from the list to preview details and access individual hospital pages.
-                </p>
-              </div>
-
-            </div>
+            {/* Clean Vector India SVG Map (10 Medical Trust Hospitals Only) */}
+            <IndiaSvgMap
+              hospitals={MEDICAL_TRUST_HOSPITALS}
+              selectedHospitalId={activeFacility.id}
+              onSelectHospital={(hospital) => setActiveFacility(hospital)}
+            />
 
             {/* Frontier Health Note */}
             <div className="mt-4 p-3 rounded-xl bg-amber-50/70 border border-amber-200/60 text-xs text-amber-900 flex items-start gap-2">

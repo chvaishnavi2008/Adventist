@@ -9,6 +9,7 @@ import {
   Info
 } from 'lucide-react';
 import SectionHeader from '../common/SectionHeader';
+import IndiaSvgMap from './IndiaSvgMap';
 import { MEDICAL_TRUST_HOSPITALS } from '../../data/hospitalsData';
 
 export default function HospitalListingSection({ isStandalonePage = false }) {
@@ -97,8 +98,8 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
         {!isStandalonePage ? (
           <div className="grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-6 xl:gap-8 items-start">
             
-            {/* LEFT (~45%): Interactive India Hospital Location Map */}
-            <div className="bg-slate-50 rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+            {/* LEFT (~45%): Clean Interactive India Hospital Location Map */}
+            <div className="bg-slate-50 rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-health-600" />
@@ -107,99 +108,52 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
                   </span>
                 </div>
                 <span className="text-[11px] font-medium text-slate-500">
-                  Click a marker to inspect
+                  Select a marker (1–10)
                 </span>
               </div>
 
-              {/* Map Graphic + Verified Hospital Markers */}
-              <div className="relative w-full aspect-[4/4.2] bg-white rounded-2xl border border-slate-200/80 flex items-center justify-center overflow-hidden">
-                <img 
-                  src="/images/reference-map.png" 
-                  alt="Map of India Adventist Hospital Locations" 
-                  className="absolute inset-0 w-full h-full object-contain opacity-25 pointer-events-none mix-blend-multiply p-3"
-                />
+              {/* Clean Vector India SVG Map (10 Medical Trust Hospitals Only) */}
+              <IndiaSvgMap
+                hospitals={MEDICAL_TRUST_HOSPITALS}
+                selectedHospitalId={activeMapHospital.id}
+                hoveredHospitalId={hoveredHospitalId}
+                matchedIds={filteredIds}
+                onSelectHospital={(hospital) => setSelectedHospital(hospital)}
+              />
 
-                <div className="absolute inset-0 w-full h-full">
-                  {MEDICAL_TRUST_HOSPITALS.map((hospital, idx) => {
-                    const hospitalNum = idx + 1;
-                    const isSelected = activeMapHospital.id === hospital.id;
-                    const isHovered = hoveredHospitalId === hospital.id;
-                    const isMatched = filteredIds.has(hospital.id);
-
-                    return (
-                      <button
-                        key={hospital.id}
-                        type="button"
-                        onClick={() => setSelectedHospital(hospital)}
-                        style={{
-                          left: `${hospital.mapCoords.x}%`,
-                          top: `${hospital.mapCoords.y}%`
-                        }}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 group focus:outline-none cursor-pointer transition-opacity duration-200 ${
-                          isSelected || isHovered ? 'z-30' : 'z-20'
-                        } ${isMatched ? 'opacity-100' : 'opacity-25'}`}
-                        title={`${hospitalNum}. ${hospital.name} (${hospital.city}, ${hospital.state})`}
-                      >
-                        <div className="relative flex flex-col items-center">
-                          {(isSelected || isHovered) && (
-                            <span className="absolute -inset-1 rounded-full animate-ping opacity-70 bg-health-400" />
-                          )}
-
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold shadow-md transition-transform duration-200 ${
-                            isSelected || isHovered
-                              ? 'bg-navy-900 text-white ring-4 ring-health-200 scale-125'
-                              : 'bg-health-600 text-white hover:bg-navy-900 group-hover:scale-115'
-                          }`}>
-                            {hospitalNum}
-                          </div>
-
-                          <span className={`mt-0.5 text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap transition-all ${
-                            isSelected || isHovered
-                              ? 'bg-navy-900 text-white'
-                              : 'bg-white/95 text-slate-800 border border-slate-200 group-hover:bg-health-600 group-hover:text-white'
-                          }`}>
-                            {hospital.city}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Selected Marker Info Card (Hospital Name + Link to Detail Page) */}
-              <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-health-500/80 shadow-sm space-y-3">
+              {/* Selected Hospital Information Card */}
+              <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm ring-1 ring-health-500/20 space-y-3.5">
                 <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-navy-900 text-white text-[11px] font-bold">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-navy-900 text-white text-xs font-extrabold">
                         {selectedHospitalNumber}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-health-700 bg-health-50 px-2 py-0.5 rounded border border-health-100">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-health-700 bg-health-50 px-2.5 py-0.5 rounded-md border border-health-100">
                         {activeMapHospital.region} India
                       </span>
-                      <span className="text-[11px] text-slate-400 font-medium">
-                        Est. {activeMapHospital.establishedYear}
+                      <span className="text-[11px] text-slate-500 font-medium">
+                        Est. {activeMapHospital.establishedYear} • {activeMapHospital.beds}
                       </span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-navy-900 leading-snug">
+                    <h3 className="text-base sm:text-lg font-extrabold text-navy-900 leading-snug pt-0.5">
                       {activeMapHospital.name}
                     </h3>
-                    <p className="text-xs text-slate-500 font-medium flex items-center gap-1 mt-0.5">
+                    <p className="text-xs text-slate-600 font-medium flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-sdaAmber-500 shrink-0" />
                       <span>{activeMapHospital.city}, {activeMapHospital.state}</span>
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   {activeMapHospital.description}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <div className="flex flex-wrap items-center gap-2.5 pt-1 border-t border-slate-100">
                   <Link
                     to={`/hospitals/${activeMapHospital.id}`}
-                    className="flex-1 min-w-[160px] text-center py-2.5 px-4 rounded-xl text-xs font-bold bg-navy-900 hover:bg-health-600 text-white transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                    className="flex-1 min-w-[165px] text-center py-2.5 px-4 rounded-xl text-xs font-bold bg-navy-900 hover:bg-health-600 text-white transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                   >
                     <span>View Hospital Details</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -208,7 +162,7 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
                     href={activeMapHospital.googleMapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2.5 px-3.5 rounded-xl text-xs font-bold text-health-700 hover:bg-health-50 border border-health-300 transition-colors flex items-center justify-center gap-1.5"
+                    className="py-2.5 px-4 rounded-xl text-xs font-bold text-health-700 hover:bg-health-50 border border-health-300 transition-colors flex items-center justify-center gap-1.5"
                     title={`Get Directions to ${activeMapHospital.name}`}
                   >
                     <Navigation className="w-3.5 h-3.5" />
@@ -217,10 +171,10 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/60 text-[11px] text-amber-900 flex items-start gap-2">
-                <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80 text-[11px] text-slate-600 flex items-start gap-2">
+                <Info className="w-4 h-4 text-health-600 shrink-0 mt-0.5" />
                 <span>
-                  Click any numbered pin on the map or any hospital card on the right to view full clinical details, photos, and directions.
+                  Click or tap any numbered marker on the map, or select a hospital from the directory to view details and directions.
                 </span>
               </div>
             </div>
@@ -234,15 +188,23 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
                     const isSelectedOnMap = activeMapHospital.id === hospital.id;
 
                     return (
-                      <Link
+                      <div
                         key={hospital.id}
-                        to={`/hospitals/${hospital.id}`}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setSelectedHospital(hospital)}
                         onMouseEnter={() => {
                           setHoveredHospitalId(hospital.id);
                           setSelectedHospital(hospital);
                         }}
                         onMouseLeave={() => setHoveredHospitalId(null)}
-                        className={`group rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col justify-between bg-white hover:shadow-md ${
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedHospital(hospital);
+                          }
+                        }}
+                        className={`group cursor-pointer rounded-2xl p-4 sm:p-5 border transition-all duration-200 flex flex-col justify-between bg-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-health-500 ${
                           isSelectedOnMap
                             ? 'border-health-500 ring-1 ring-health-200 shadow-sm'
                             : 'border-slate-200/90 hover:border-health-400'
@@ -252,8 +214,8 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
                           <div className="flex items-center justify-between gap-2 mb-2.5">
                             <span className={`inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-extrabold transition-colors ${
                               isSelectedOnMap
-                                ? 'bg-health-600 text-white'
-                                : 'bg-navy-900 text-white group-hover:bg-health-600'
+                                ? 'bg-navy-900 text-white'
+                                : 'bg-health-600 text-white group-hover:bg-navy-900'
                             }`}>
                               {hospitalNum}
                             </span>
@@ -276,12 +238,16 @@ export default function HospitalListingSection({ isStandalonePage = false }) {
                           <span className="text-slate-400 font-medium">
                             Est. {hospital.establishedYear} • {hospital.beds}
                           </span>
-                          <span className="font-bold text-health-700 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                          <Link
+                            to={`/hospitals/${hospital.id}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="font-bold text-health-700 hover:text-navy-900 flex items-center gap-1 transition-colors"
+                          >
                             <span>Details</span>
                             <ArrowRight className="w-3.5 h-3.5" />
-                          </span>
+                          </Link>
                         </div>
-                      </Link>
+                      </div>
                     );
                   })}
                 </div>

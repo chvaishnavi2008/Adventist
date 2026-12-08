@@ -33,7 +33,7 @@ export const LEADERSHIP_TEAM = [
     name: "John Victor Chinta",
     role: "Chairman",
     organization: "The Medical Trust of the Seventh-day Adventists",
-    image: "/images/leader-john-victor.jpeg",
+    image: "/assets/aistudio/image_5062d1a4.png",
     bio: "Guiding the strategic vision and spiritual mission of Adventist healthcare across the Southern Asia Division.",
     category: "Officer"
   },
@@ -72,41 +72,6 @@ export const LEADERSHIP_TEAM = [
     image: null, // Note: No photo provided in source documents
     bio: "Heading institutional accounting, audits, regulatory filings, and financial records for the Medical Trust.",
     category: "Office Staff"
-  }
-];
-
-export const BOARD_OF_TRUSTEES = [
-  {
-    id: "trustee-seat-1",
-    role: "Board Trustee",
-    constituency: "Southern Asia Division of SDA",
-    name: null,
-    focus: "Policy & Ecclesiastical Oversight",
-    image: null
-  },
-  {
-    id: "trustee-seat-2",
-    role: "Board Trustee",
-    constituency: "Health Ministries Leadership",
-    name: null,
-    focus: "Clinical Mission & Standards",
-    image: null
-  },
-  {
-    id: "trustee-seat-3",
-    role: "Board Trustee",
-    constituency: "Financial & Legal Governance",
-    name: null,
-    focus: "Charitable Trust Stewardship",
-    image: null
-  },
-  {
-    id: "trustee-seat-4",
-    role: "Board Trustee",
-    constituency: "Institutional & Nursing Education",
-    name: null,
-    focus: "Hospital & Academic Coordination",
-    image: null
   }
 ];
 

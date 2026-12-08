@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Building2, 
-  ShieldCheck, 
   Heart, 
   Calendar, 
   Award, 
@@ -16,7 +15,7 @@ import {
 } from 'lucide-react';
 import SectionHeader from '../components/common/SectionHeader';
 import HeritageSlideshow from '../components/common/HeritageSlideshow';
-import { LEADERSHIP_TEAM, BOARD_OF_TRUSTEES, MEDICAL_DIRECTORS, CORE_VALUES, TRUST_DETAILS } from '../data/teamData';
+import { LEADERSHIP_TEAM, MEDICAL_DIRECTORS, CORE_VALUES, TRUST_DETAILS } from '../data/teamData';
 
 export default function AboutPage() {
   const officers = LEADERSHIP_TEAM.filter(m => m.category === 'Officer');
@@ -288,38 +287,6 @@ export default function AboutPage() {
                       </span>
                       <h4 className="text-sm font-bold text-navy-900">{person.name}</h4>
                       <p className="text-xs text-slate-600">{person.bio}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Board of Trustees */}
-            <div className="pt-8 border-t border-slate-200 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                  <h3 className="text-xl font-bold text-navy-900">Board of Trustees</h3>
-                  <p className="text-xs text-slate-500">Governing trustees appointed under the Southern Asia Division of Seventh-day Adventists</p>
-                </div>
-                <span className="text-[11px] font-medium text-slate-500">
-                  List of Trustees will be updated once finalized
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {BOARD_OF_TRUSTEES.map((trustee) => (
-                  <div key={trustee.id} className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col items-center text-center justify-between shadow-sm">
-                    <div className="w-full flex flex-col items-center">
-                      <div className="w-16 h-16 rounded-full bg-slate-50 border border-slate-200 mb-3 flex items-center justify-center">
-                        <ShieldCheck className="w-7 h-7 text-navy-700" />
-                      </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy-50 text-navy-800 border border-navy-100 mb-2">
-                        {trustee.role}
-                      </span>
-                      <h4 className="text-sm font-bold text-navy-900">{trustee.name || 'Trustee Name Pending'}</h4>
-                    </div>
-                    <div className="w-full pt-3 mt-3 border-t border-slate-100 space-y-0.5">
-                      <p className="text-xs font-semibold text-navy-800">{trustee.constituency}</p>
-                      <p className="text-[11px] text-slate-500">{trustee.focus}</p>
                     </div>
                   </div>
                 ))}
