@@ -128,7 +128,7 @@ export default function LeadershipSection() {
                     <img 
                       src={person.image} 
                       alt={person.name} 
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   ) : (
                     <UserCheck className="w-8 h-8 text-slate-400" />

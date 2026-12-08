@@ -33,7 +33,7 @@ export const LEADERSHIP_TEAM = [
     name: "John Victor Chinta",
     role: "Chairman",
     organization: "The Medical Trust of the Seventh-day Adventists",
-    image: "/assets/aistudio/image_5062d1a4.png",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-08_at_11.21.45_AM__2__040dca47.jpeg",
     bio: "Guiding the strategic vision and spiritual mission of Adventist healthcare across the Southern Asia Division.",
     category: "Officer"
   },
@@ -42,7 +42,7 @@ export const LEADERSHIP_TEAM = [
     name: "Alamgir Khan",
     role: "Secretary",
     organization: "The Medical Trust of the Seventh-day Adventists",
-    image: "/images/leader-alamgir-khan.jpeg",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-08_at_11.21.44_AM_1a205b37.jpeg",
     bio: "Overseeing institutional administration, secretarial affairs, and coordinating operations across all Trust hospitals.",
     category: "Officer"
   },
@@ -60,7 +60,7 @@ export const LEADERSHIP_TEAM = [
     name: "Sonia Ann Khan",
     role: "Office Administrative Assistant",
     organization: "The Medical Trust of the Seventh-day Adventists",
-    image: "/images/staff-sonia-khan.jpeg",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-08_at_11.21.45_AM_c078dc34.jpeg",
     bio: "Coordinating central executive communications, institutional documentation, and office administrative liaison.",
     category: "Office Staff"
   },
@@ -69,7 +69,7 @@ export const LEADERSHIP_TEAM = [
     name: "Ravindra Babu G",
     role: "Chief Accountant",
     organization: "The Medical Trust of the Seventh-day Adventists",
-    image: null, // Note: No photo provided in source documents
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-08_at_11.21.45_AM__1__0e804f9d.jpeg",
     bio: "Heading institutional accounting, audits, regulatory filings, and financial records for the Medical Trust.",
     category: "Office Staff"
   }

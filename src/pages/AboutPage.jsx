@@ -276,7 +276,7 @@ export default function AboutPage() {
                   <div key={person.id} className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 shadow-sm">
                     <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100 flex items-center justify-center border border-slate-200">
                       {person.image ? (
-                        <img src={person.image} alt={person.name} className="w-full h-full object-cover" />
+                        <img src={person.image} alt={person.name} className="w-full h-full object-cover object-top" />
                       ) : (
                         <Users className="w-8 h-8 text-slate-400" />
                       )}
