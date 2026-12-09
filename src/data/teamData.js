@@ -235,7 +235,7 @@ export const MEDICAL_DIRECTORS = [
     hospitalId: "gate-adventist-mission-hospital-falakata",
     hospitalName: "GATE Adventist Mission Hospital",
     city: "Falakata, West Bengal",
-    directorName: "Mr. Jinsung Bae",
+    directorName: null,
     roleLabel: "Administrator",
     additionalLeaders: [],
     businessManager: "Sayan Biswas (Accountant)",
