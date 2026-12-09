@@ -8,23 +8,28 @@ const TRUSTED_PARTNERS = Array.from({ length: 6 }, (_, index) => ({
   logo: null
 }));
 
-export default function TrustedPartnersSlideshow() {
+export default function TrustedPartnersSlideshow({ embedded = false }) {
   const [isTouchPaused, setIsTouchPaused] = useState(false);
 
-  return (
-    <section
-      aria-labelledby="trusted-partners-heading"
-      className="bg-white border-b border-slate-200 py-10 sm:py-12"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  const slideshowContent = (
+    <>
+      {embedded ? (
+        <h3
+          id="trusted-partners-heading"
+          className="text-xl sm:text-2xl font-extrabold text-navy-900 text-center mb-8"
+        >
+          Our Trusted Partners
+        </h3>
+      ) : (
         <h2
           id="trusted-partners-heading"
           className="text-xl sm:text-2xl font-extrabold text-navy-900 text-center mb-8"
         >
           Our Trusted Partners
         </h2>
+      )}
 
-        <div className="relative">
+      <div className="relative">
           {/* Subtle edge fades on white background */}
           <div
             aria-hidden="true"
@@ -74,8 +79,22 @@ export default function TrustedPartnersSlideshow() {
                 </div>
               ))}
             </div>
-          </div>
         </div>
+      </div>
+    </>
+  );
+
+  if (embedded) {
+    return slideshowContent;
+  }
+
+  return (
+    <section
+      aria-labelledby="trusted-partners-heading"
+      className="bg-white border-b border-slate-200 py-10 sm:py-12"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {slideshowContent}
       </div>
     </section>
   );

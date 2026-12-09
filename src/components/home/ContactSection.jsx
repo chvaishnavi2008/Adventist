@@ -13,6 +13,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { MEDICAL_TRUST_HOSPITALS, NURSING_COLLEGE } from '../../data/hospitalsData';
+import TrustedPartnersSlideshow from '../contact/TrustedPartnersSlideshow';
 
 export default function ContactSection({ isStandalonePage = false }) {
   const [inquiryData, setInquiryData] = useState({
@@ -52,6 +53,12 @@ export default function ContactSection({ isStandalonePage = false }) {
   return (
     <section id="contact" className={`py-16 lg:py-24 ${isStandalonePage ? 'bg-slate-50' : 'bg-slate-50 border-t border-slate-200'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {!isStandalonePage && (
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-navy-900 text-center mb-12">
+            Contact Us
+          </h2>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
@@ -314,6 +321,12 @@ export default function ContactSection({ isStandalonePage = false }) {
           </div>
 
         </div>
+
+        {!isStandalonePage && (
+          <div className="mt-14 bg-white rounded-3xl border border-slate-200/90 py-10 px-4 sm:px-6 lg:px-8 shadow-sm">
+            <TrustedPartnersSlideshow embedded />
+          </div>
+        )}
 
       </div>
     </section>
