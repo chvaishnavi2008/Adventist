@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import TrustedPartnersSlideshow from '../components/contact/TrustedPartnersSlideshow';
 import ContactSection from '../components/home/ContactSection';
 
 export default function ContactPage() {
@@ -22,6 +23,8 @@ export default function ContactPage() {
           </p>
         </div>
       </div>
+
+      <TrustedPartnersSlideshow />
 
       <ContactSection isStandalonePage={true} />
 

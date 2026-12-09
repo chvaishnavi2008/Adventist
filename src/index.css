@@ -84,6 +84,8 @@
 }
 
 .marquee-container:hover .animate-marquee,
-.marquee-container:hover .animate-marquee-reverse {
+.marquee-container:hover .animate-marquee-reverse,
+.marquee-container:active .animate-marquee,
+.marquee-container.is-paused .animate-marquee {
   animation-play-state: paused;
 }
