@@ -460,15 +460,15 @@ export const MEDICAL_TRUST_HOSPITALS = [
     website: null,
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=Seventh+Day+Adventist+Hospital+VOC+Nagar+Thanjavur&t=&z=15&ie=UTF8&iwloc=&output=embed",
     googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Seventh+Day+Adventist+Hospital+VOC+Nagar+Thanjavur",
-    image: "/images/hospitals/thanjavur.jpg",
-    imageCaption: "Seventh-day Adventist Hospital illuminated entrance and premises, Thanjavur, Tamil Nadu",
+    image: "/assets/aistudio/image_efadbe14.png",
+    imageCaption: "Seventh-day Adventist Hospital main entrance and premises, Thanjavur, Tamil Nadu",
     isAuthenticImage: true,
     imageBadge: "Verified Facility Photo",
     gallery: [
       {
-        src: "/images/hospitals/thanjavur.jpg",
+        src: "/assets/aistudio/image_efadbe14.png",
         title: "Seventh Day Adventist Hospital — Main Entrance",
-        caption: "Seventh-day Adventist Hospital illuminated entrance and premises, Thanjavur, Tamil Nadu",
+        caption: "Seventh-day Adventist Hospital main entrance and premises, Thanjavur, Tamil Nadu",
         badge: "Verified Facility Photo",
         isAuthentic: true,
         isPlaceholder: false
